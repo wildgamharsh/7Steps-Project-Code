@@ -42,7 +42,7 @@ export function LaserServiceSection({ subcategory, categoryImage }: LaserService
             <div className="absolute bottom-0 right-0 h-[500px] w-[500px] translate-x-1/2 translate-y-1/2 rounded-full bg-[#FF8FB7]/20 blur-[120px]" />
             <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 brightness-100 contrast-150 mix-blend-overlay" />
 
-            <div className="container relative z-10 mx-auto px-8">
+            <div className="container relative z-10 mx-auto px-4 md:px-8">
                 <div className="mb-12 grid gap-12 lg:grid-cols-2 lg:items-center">
                     <div>
                         <motion.h2
@@ -67,6 +67,51 @@ export function LaserServiceSection({ subcategory, categoryImage }: LaserService
                         >
                             Experience the future of smooth skin. Our medical-grade Sapphire laser technology offers painless, effective, and permanent hair reduction suitable for all skin types.
                         </motion.p>
+
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: 0.3 }}
+                            className="mt-8 grid grid-cols-2 gap-4"
+                        >
+                            {[
+                                {
+                                    title: "Painless Treatment",
+                                    icon: (
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
+                                    )
+                                },
+                                {
+                                    title: "No Side Effects",
+                                    icon: (
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
+                                    )
+                                },
+                                {
+                                    title: "Qualified Pros",
+                                    icon: (
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
+                                    )
+                                },
+                                {
+                                    title: "100% Hygienic",
+                                    icon: (
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" /></svg>
+                                    )
+                                }
+                            ].map((feature, i) => (
+                                <motion.div
+                                    key={i}
+                                    className="flex items-center gap-3 rounded-lg bg-white/5 p-3 backdrop-blur-sm border border-white/10"
+                                >
+                                    <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-[#E83C91]/20 text-[#FFB3D1]">
+                                        {feature.icon}
+                                    </div>
+                                    <span className="text-sm font-medium text-white">{feature.title}</span>
+                                </motion.div>
+                            ))}
+                        </motion.div>
                     </div>
 
                     <motion.div

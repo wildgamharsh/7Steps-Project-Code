@@ -26,22 +26,22 @@ export default function LandingPage() {
       <ThreePillars />
 
       {/* 3. Existing Salon & Spa Section */}
-      <section className="py-24 bg-white" id="salon">
+      <section className="py-24 bg-[#fff5f9]" id="salon">
         <div className="container-custom">
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <div className="order-2 md:order-1 relative h-[500px] rounded-3xl overflow-hidden shadow-2xl">
               <img
-                src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=800&q=80"
+                src="/assets/image/services/hair2.webp"
                 alt="Salon & Spa"
                 className="w-full h-full object-cover"
               />
             </div>
 
             <div className="order-1 md:order-2">
-              <span className="inline-block px-6 py-2 bg-[#ef77b2] text-white rounded-full text-sm font-bold mb-4">
+              <span className="inline-block px-6 py-2 bg-[#d62c7d] text-white rounded-full text-sm font-bold mb-4">
                 Beauty and Relaxation
               </span>
-              <h2 className="text-4xl font-bold text-[#5d183a] mb-6">Salon & Spa</h2>
+              <h2 className="text-4xl font-bold text-[#43334c] mb-6">Salon & Spa</h2>
               <p className="text-lg text-muted-foreground mb-8">
                 Step into our tranquil Salon & Spa, where dedicated experts offer a complete range of services designed to refresh, rejuvenate, and enhance your natural beauty.
               </p>
@@ -53,12 +53,12 @@ export default function LandingPage() {
                   { title: "Skincare Essentials", desc: "Reveal your skin's radiance with customized facial treatments, gentle Bleaches, and precise shaping services like Threading." },
 
                 ].map((item, i) => (
-                  <div key={i} className="flex gap-4">
-                    <div className="mt-1 shrink-0 w-6 h-6 rounded-full bg-[#8b2457] flex items-center justify-center text-white">
+                  <div key={i} className="flex flex-col sm:flex-row gap-4">
+                    <div className="mt-1 shrink-0 w-6 h-6 rounded-full bg-[#d62c7d] flex items-center justify-center text-white">
                       <Check size={14} />
                     </div>
                     <div>
-                      <h4 className="font-bold text-foreground mb-1">{item.title}</h4>
+                      <h4 className="font-bold text-[#43334c] mb-1">{item.title}</h4>
                       <p className="text-muted-foreground">{item.desc}</p>
                     </div>
                   </div>
@@ -78,10 +78,10 @@ export default function LandingPage() {
         <div className="container-custom">
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <div>
-              <span className="inline-block px-6 py-2 bg-[#ef77b2] text-white rounded-full text-sm font-bold mb-4">
+              <span className="inline-block px-6 py-2 bg-[#d62c7d] text-white rounded-full text-sm font-bold mb-4">
                 Advanced Technology
               </span>
-              <h2 className="text-4xl font-bold text-[#5d183a] mb-6">Laser Clinic</h2>
+              <h2 className="text-4xl font-bold text-[#43334c] mb-6">Laser Clinic</h2>
               <p className="text-lg text-muted-foreground mb-8">
                 Experience the future of skin care with our cutting-edge laser treatments. Our certified dermatologists use FDA-approved technology to deliver safe, effective, and permanent solutions.
               </p>
@@ -92,12 +92,12 @@ export default function LandingPage() {
                   { title: "Acne Treatment", desc: "Advanced laser therapy to reduce active acne, prevent breakouts, and minimize scarring" },
                   { title: "Pigmentation Correction", desc: "Target dark spots, melasma, and uneven skin tone with precision laser treatments" }
                 ].map((item, i) => (
-                  <div key={i} className="flex gap-4">
-                    <div className="mt-1 shrink-0 w-6 h-6 rounded-full bg-[#8b2457] flex items-center justify-center text-white">
+                  <div key={i} className="flex flex-col sm:flex-row gap-4">
+                    <div className="mt-1 shrink-0 w-6 h-6 rounded-full bg-[#d62c7d] flex items-center justify-center text-white">
                       <Check size={14} />
                     </div>
                     <div>
-                      <h4 className="font-bold text-foreground mb-1">{item.title}</h4>
+                      <h4 className="font-bold text-[#43334c] mb-1">{item.title}</h4>
                       <p className="text-muted-foreground">{item.desc}</p>
                     </div>
                   </div>
@@ -111,7 +111,7 @@ export default function LandingPage() {
 
             <div className="relative h-[500px] rounded-3xl overflow-hidden shadow-2xl">
               <img
-                src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&q=80"
+                src="/assets/image/services/laser-2.jpg"
                 alt="Laser Treatment"
                 className="w-full h-full object-cover"
               />
@@ -121,22 +121,22 @@ export default function LandingPage() {
       </section>
 
       {/* 5. Existing Health & Nutrition Section */}
-      <section className="py-24 bg-white" id="nutrition">
+      <section className="py-24 bg-[#fff5f9]" id="nutrition">
         <div className="container-custom">
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <div className="order-2 md:order-1 relative h-[500px] rounded-3xl overflow-hidden shadow-2xl">
               <img
-                src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&q=80"
+                src="/assets/image/services/fitness-2.webp"
                 alt="Health & Nutrition"
                 className="w-full h-full object-cover"
               />
             </div>
 
             <div className="order-1 md:order-2">
-              <span className="inline-block px-6 py-2 bg-[#ef77b2] text-white rounded-full text-sm font-bold mb-4">
+              <span className="inline-block px-6 py-2 bg-[#d62c7d] text-white rounded-full text-sm font-bold mb-4">
                 Wellness From Within
               </span>
-              <h2 className="text-4xl font-bold text-[#5d183a] mb-6">Health & Nutrition Club</h2>
+              <h2 className="text-4xl font-bold text-[#43334c] mb-6">Health & Nutrition Club</h2>
               <p className="text-lg text-muted-foreground mb-8">
                 Achieve your wellness goals with personalized nutrition plans and expert guidance. Our certified nutritionists create customized programs to help you look and feel your best.
               </p>
@@ -148,11 +148,11 @@ export default function LandingPage() {
                   { title: "Weight Management", desc: "Long-term lifestyle coaching to maintain your ideal weight and optimal health" }
                 ].map((item, i) => (
                   <div key={i} className="flex gap-4">
-                    <div className="mt-1 shrink-0 w-6 h-6 rounded-full bg-[#8b2457] flex items-center justify-center text-white">
+                    <div className="mt-1 shrink-0 w-6 h-6 rounded-full bg-[#d62c7d] flex items-center justify-center text-white">
                       <Check size={14} />
                     </div>
                     <div>
-                      <h4 className="font-bold text-foreground mb-1">{item.title}</h4>
+                      <h4 className="font-bold text-[#43334c] mb-1">{item.title}</h4>
                       <p className="text-muted-foreground">{item.desc}</p>
                     </div>
                   </div>
@@ -160,7 +160,7 @@ export default function LandingPage() {
               </div>
 
               <Link href="/services">
-                <Button className="rounded-full px-8 py-6 bg-white text-[#8b2457] hover:bg-transparent hover:border-[#8b2457] border-2 border-transparent transition-all shadow-lg hover:-translate-y-1 hover:text-[#8b2457]">
+                <Button className="rounded-full px-8 py-6 bg-white text-[#d62c7d] hover:bg-transparent hover:border-[#d62c7d] border-2 border-transparent transition-all shadow-lg hover:-translate-y-1 hover:text-[#d62c7d]">
                   Explore
                 </Button>
               </Link>
@@ -176,13 +176,13 @@ export default function LandingPage() {
       <Testimonials />
 
       {/* 8. FAQ Section */}
-      <section className="py-24 bg-white" id="faq">
+      <section className="py-24 bg-[#fcf1f7]" id="faq">
         <div className="container mx-auto px-4 max-w-4xl">
           <div className="text-center mb-16">
-            <span className="inline-block px-6 py-2 bg-[#ef77b2] text-white rounded-full text-sm font-bold mb-4">
+            <span className="inline-block px-6 py-2 bg-[#d62c7d] text-white rounded-full text-sm font-bold mb-4">
               Got Questions?
             </span>
-            <h2 className="text-4xl font-bold text-[#5d183a] mb-4">Frequently Asked Questions</h2>
+            <h2 className="text-4xl font-bold text-[#43334c] mb-4">Frequently Asked Questions</h2>
             <p className="text-lg text-muted-foreground">Find answers to common questions about our services</p>
           </div>
 
@@ -196,8 +196,8 @@ export default function LandingPage() {
               { q: "How do I book an appointment?", a: "You can book appointments by calling us directly, visiting our salon, or using the contact form on our website. We recommend booking in advance, especially for specialized treatments like laser therapy or bridal makeup." },
               { q: "What is your cancellation policy?", a: "We request at least 24 hours notice for cancellations or rescheduling. This allows us to offer the time slot to other clients. Late cancellations may be subject to a fee. We understand emergencies happen and handle each situation individually." }
             ].map((faq, index) => (
-              <AccordionItem key={index} value={`item-${index}`} className="border-2 border-[#fcf1f7] rounded-xl overflow-hidden data-[state=open]:border-[#ef77b2] transition-colors">
-                <AccordionTrigger className="text-lg font-semibold text-foreground px-6 py-4 hover:bg-[#ef77b2] hover:text-white data-[state=open]:bg-[#ef77b2] data-[state=open]:text-white hover:no-underline transition-all">
+              <AccordionItem key={index} value={`item-${index}`} className="border-2 border-[#fff5f9] rounded-xl overflow-hidden data-[state=open]:border-[#d62c7d] transition-colors">
+                <AccordionTrigger className="text-lg font-semibold text-[#43334c] px-6 py-4 hover:bg-[#d62c7d] hover:text-white data-[state=open]:bg-[#d62c7d] data-[state=open]:text-white hover:no-underline transition-all">
                   {faq.q}
                 </AccordionTrigger>
                 <AccordionContent className="text-muted-foreground text-base leading-relaxed px-6 pb-6 pt-4 bg-white">

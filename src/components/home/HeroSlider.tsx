@@ -12,7 +12,7 @@ const slides = [
         image: '/assets/image/salon-interior-2.jpg',
         title: 'Redefine Your Beauty',
         subtitle: 'From trendsetting hair transformations to rejuvenating spa therapies, experience world-class pampering',
-        overlay: 'rgba(214, 43, 123, 0.58)', // #d62b7b94
+        overlay: 'rgba(0, 0, 0, 0.5)', // Neutral black overlay
         buttons: [
             { text: 'Explore Salon Menu', href: '/services', variant: 'primary' },
             { text: 'Book Appointment', href: '/book', variant: 'outline' }
@@ -20,24 +20,23 @@ const slides = [
     },
     {
         id: 2,
-        image: 'https://dnaroyal.com/wp-content/uploads/2024/12/dna-blog-5.jpg',
+        image: '/assets/image/services/laser5.jpg',
         title: "Dasuya's First Advanced Laser & Skin Clinic",
         subtitle: 'Say goodbye to unwanted hair and skin concerns with our safe, FDA-approved permanent laser technology',
-        overlay: 'rgba(214, 43, 123, 0.25)', // #d62b7b40
+        overlay: 'rgba(0, 0, 0, 0.4)', // Neutral black overlay
         buttons: [
-            { text: 'Learn About Laser', href: '/services#laser', variant: 'primary' },
-            { text: 'Free Consultation', href: '/contact', variant: 'outline' }
+            { text: 'Book Now', href: '/services#laser', variant: 'primary' },
+            { text: 'Learn More', href: '/laser', variant: 'outline' }
         ]
     },
     {
         id: 3,
-        image: '/assets/image/Mom-exercising.png',
+        image: '/assets/image/services/fitness-1.webp',
         title: 'Beauty Begins from Within',
         subtitle: 'Achieve your ideal weight with personalized diet plans and lifestyle management at our Health & Nutrition Club',
-        overlay: 'rgba(214, 43, 123, 0.25)', // #d62b7b40
+        overlay: 'rgba(0, 0, 0, 0.4)', // Neutral black overlay
         buttons: [
-            { text: 'Start Your Journey', href: '/services', variant: 'primary' },
-            { text: 'Get Consultation', href: '/contact', variant: 'outline' }
+            { text: 'Start Your Journey', href: '/nutrition', variant: 'primary' }
         ]
     }
 ]
@@ -109,8 +108,8 @@ export function HeroSlider() {
                                         <Button
                                             size="lg"
                                             className={`rounded-full px-8 py-6 text-lg transition-all shadow-lg hover:-translate-y-1 ${btn.variant === 'primary'
-                                                ? 'bg-[#E83C91] text-white border-2 border-[#E83C91] hover:bg-white hover:text-[#E83C91] hover:border-white'
-                                                : 'bg-transparent text-white border-2 border-white hover:bg-white hover:text-[#8b2457]'
+                                                ? 'bg-[#d62c7d] text-white border-2 border-[#d62c7d] hover:bg-white hover:text-[#d62c7d] hover:border-white'
+                                                : 'bg-transparent text-white border-2 border-white hover:bg-white hover:text-[#d62c7d]'
                                                 }`}
                                         >
                                             {btn.text}
@@ -126,13 +125,13 @@ export function HeroSlider() {
             {/* Controls */}
             <button
                 onClick={prevSlide}
-                className="absolute left-8 top-1/2 -translate-y-1/2 p-4 rounded-full bg-white/20 text-white hover:bg-[#8b2457] transition-all hidden md:block"
+                className="absolute left-8 top-1/2 -translate-y-1/2 p-4 rounded-full bg-white/20 text-white hover:bg-[#d62c7d] transition-all hidden md:block"
             >
                 <ChevronLeft size={24} />
             </button>
             <button
                 onClick={nextSlide}
-                className="absolute right-8 top-1/2 -translate-y-1/2 p-4 rounded-full bg-white/20 text-white hover:bg-[#8b2457] transition-all hidden md:block"
+                className="absolute right-8 top-1/2 -translate-y-1/2 p-4 rounded-full bg-white/20 text-white hover:bg-[#d62c7d] transition-all hidden md:block"
             >
                 <ChevronRight size={24} />
             </button>

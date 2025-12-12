@@ -7,6 +7,8 @@ import { MakeupServicesGrid } from '@/components/services/MakeupServicesGrid'
 import { NailServicesTabs } from '@/components/services/NailServicesTabs'
 import { LaserServiceSection } from '@/components/services/LaserServiceSection'
 import { ThreadingServiceSection } from '@/components/services/ThreadingServiceSection'
+import { FacialBleachTabs } from '@/components/services/FacialBleachTabs'
+import { BodySpaServiceSection } from '@/components/services/BodySpaServiceSection'
 import Link from 'next/link'
 
 export const dynamic = 'force-dynamic'
@@ -16,8 +18,8 @@ function serializeService(service: any) {
     return {
         ...service,
         price: Number(service.price),
-        createdAt: service.createdAt?.toISOString(),
-        updatedAt: service.updatedAt?.toISOString(),
+        createdAt: service.createdAt instanceof Date ? service.createdAt.toISOString() : service.createdAt,
+        updatedAt: service.updatedAt instanceof Date ? service.updatedAt.toISOString() : service.updatedAt,
     }
 }
 
@@ -67,21 +69,21 @@ export default async function ServicesPage() {
 
     // Category images mapping
     const categoryImages: Record<string, string> = {
-        'Threading': 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800&q=80', // Facial base
-        'Bleach': 'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=800&q=80', // Skin/Face
-        'Cleanup': 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800&q=80', // Facial base
-        'Facials': 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800&q=80', // Facial base
-        'Waxing (Hydro / Gel)': 'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=800&q=80', // Skin/Smooth
-        'Manicure': 'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=800&q=80',
-        'Pedicure': 'https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?w=800&q=80',
-        'Hair Services': 'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&q=80',
-        'Hair Cut': 'https://images.unsplash.com/photo-1562322140-8baeececf3df?w=800&q=80',
-        'Hair Spa': 'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&q=80',
-        'Hair Treatments': 'https://images.unsplash.com/photo-1562322140-8baeececf3df?w=800&q=80',
-        'Body & Body Spa': 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=800&q=80',
-        'Nail Services': 'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=800&q=80',
-        'Makeup Services': 'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=800&q=80', // Keep existing or find better? Plan didn't specify Makeup replacement ID explicitly other than Bridal. I'll leave this one or use a generic beauty one if available. I'll stick to the old one if not in plan, or reuse Facial? Old one is 'photo-1487412947147...'. I'll keep it to be safe or map to Facial. Let's keep distinct.
-        'Sapphire Laser': 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&q=80', // Wait, plan says 6Cz6R3El3p0. I should use 6Cz6R3El3p0.
+        'Threading': '/assets/image/services/facial-2.webp',
+        'Bleach': '/assets/image/services/cleanup-2.webp',
+        'Cleanup': '/assets/image/services/cleanup-1.webp',
+        'Facials': '/assets/image/services/facial-1.webp',
+        'Waxing (Hydro / Gel)': '/assets/image/services/waxing-1.webp',
+        'Manicure': '/assets/image/services/manicure-1.webp',
+        'Pedicure': '/assets/image/services/pedicure-1.webp',
+        'Hair Services': '/assets/image/services/hair.webp',
+        'Hair Cut': '/assets/image/services/hair2.webp',
+        'Hair Spa': '/assets/image/services/head-massage.webp',
+        'Hair Treatments': '/assets/image/services/hair3.webp',
+        'Body & Body Spa': '/assets/image/services/body-spa-1.webp',
+        'Nail Services': '/assets/image/services/nail-art-1.webp',
+        'Makeup Services': '/assets/image/makeup/bridal.png',
+        'Sapphire Laser': '/assets/image/services/laser-1.jpeg',
     }
 
     const hairCategories = ['Hair Services', 'Hair Cut', 'Hair Spa', 'Hair Chemical Services']
@@ -118,8 +120,35 @@ export default async function ServicesPage() {
     const threadingRaw = subcategories?.find(s => s.name === 'Threading')
     const threadingSubcategory = threadingRaw ? { ...threadingRaw, services: threadingRaw.services.map(serializeService) } : null
 
+    // Facial & Bleach & Waxing Data (Ordered: Facials, Bleach, Waxing, Cleanup)
+    const facialCategories = ['Facials', 'Bleach', 'Waxing (Hydro / Gel)', 'Cleanup']
+    const facialSubcategoriesRaw = subcategories?.filter(s => facialCategories.includes(s.name)) || []
+
+    // Sort based on the facialCategories array order
+    const facialSubcategoriesSorted = facialSubcategoriesRaw.sort((a, b) => {
+        return facialCategories.indexOf(a.name) - facialCategories.indexOf(b.name)
+    })
+
+    const facialSubcategories = facialSubcategoriesSorted.map(sub => {
+        let services = sub.services;
+        // Merge Waxing variants if it's the Waxing (Hydro / Gel) category
+        if (sub.name === 'Waxing (Hydro / Gel)') {
+            services = mergeWaxingServices(services)
+        }
+        return {
+            ...sub,
+            services: services.map(serializeService)
+        }
+    })
+
+    // Body Spa Data
+    const bodySpaRaw = subcategories?.find(s => s.name === 'Body & Body Spa')
+    const bodySpaSubcategory = bodySpaRaw ? { ...bodySpaRaw, services: bodySpaRaw.services.map(serializeService) } : null
+
     const otherSubcategories = subcategories?.filter(s =>
         !hairCategories.includes(s.name) &&
+        !facialCategories.includes(s.name) &&
+        s.name !== 'Body & Body Spa' &&
         s.name !== 'Makeup Services' &&
         s.name !== 'Manicure' &&
         s.name !== 'Pedicure' &&
@@ -130,43 +159,14 @@ export default async function ServicesPage() {
 
     return (
         <div className="min-h-screen bg-[#FFF5F9]" >
-            {/* Hero Section */}
-            < section className="relative overflow-hidden bg-gradient-to-br from-[#43334C] via-[#E83C91] to-[#FF8FB7] py-24" >
-                <div className="absolute inset-0">
-                    <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4xIj48cGF0aCBkPSJNMzYgMzRjMC0yLjIxLTEuNzktNC00LTRzLTQgMS43OS00IDQgMS43OS00IDQgNCA0LTEuNzkgNC00em0wLTEwYzAtMi4yMS0xLjc5LTQtNC00cy00IDEuNzktNCA0IDEuNzkgNCA0IDQgNC0xLjc5IDQtNHptMC0xMGMwLTIuMjEtMS43OS00LTQtNHMtNCAxLjc5LTQgNCAxLjc5IDQgNCA0IDQtMS43OSA0LTR6TTEyIDM0YzAtMi4yMS0xLjc5LTQtNC00cy00IDEuNzktNCA0IDEuNzkgNCA0IDQgNC0xLw3OS00NHptMC0xMGMwLTIuMjEtMS43OS00LTQtNHMtNCAxLjc5LTQgNCAxLjc5IDQgNCA0IDQtMS43OSA0LTR6bTAtMTBjMC0yLjIxLTEuNzktNC00LTRzLTQgMS43OS00IDQgMS43OS00IDQgNCA0LTEuNzkgNC00eiIvPjwvZz48L2c+PC9zdmc+')] opacity-20"></div>
-                </div>
-                <div className="container relative z-10 mx-auto px-4 text-center text-white">
-                    <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-white/20 px-6 py-3 backdrop-blur-md">
-                        <span className="text-2xl">✨</span>
-                        <span className="font-semibold">Premium Beauty Services</span>
-                    </div>
-                    <h1 className="mb-6 text-6xl font-bold leading-tight">
-                        Discover Your Perfect
-                        <br />
-                        <span className="bg-gradient-to-r from-white to-[#FFB3D1] bg-clip-text text-transparent">
-                            Beauty Treatment
-                        </span>
-                    </h1>
-                    <p className="mx-auto mb-8 max-w-2xl text-xl opacity-95">
-                        From timeless beauty rituals to cutting-edge wellness solutions
-                    </p>
-                    <div className="flex flex-wrap justify-center gap-4">
-                        <button className="rounded-full bg-white px-8 py-4 font-semibold text-[#E83C91] shadow-lg transition-all hover:scale-105 hover:shadow-xl">
-                            Explore Services
-                        </button>
-                        <button className="rounded-full border-2 border-white bg-white/10 px-8 py-4 font-semibold text-white backdrop-blur-sm transition-all hover:bg-white hover:text-[#E83C91]">
-                            Book Appointment
-                        </button>
-                    </div>
-                </div>
-            </section >
+
 
             {/* Services Grid with Diverse Layouts */}
             < div className="container mx-auto px-4 py-16" >
                 <div className="space-y-16">
                     {/* Hair Services Tabs Section */}
                     {hairSubcategories.length > 0 && (
-                        <div className="relative">
+                        <div className="relative" id="hair">
                             <div className="mb-8 text-center">
                                 <div className="mb-4 inline-flex items-center justify-center gap-2 rounded-full border border-[#E83C91]/20 bg-[#FFF0F5] px-4 py-1.5 text-sm font-semibold text-[#E83C91]">
                                     <span className="relative flex h-2 w-2">
@@ -191,7 +191,7 @@ export default async function ServicesPage() {
 
                     {/* Makeup Services Grid Section */}
                     {makeupSubcategory && (
-                        <div className="relative">
+                        <div className="relative" id="makeup">
                             <div className="mb-8 text-center">
                                 <div className="mb-4 inline-flex items-center justify-center gap-2 rounded-full border border-[#E83C91]/20 bg-[#FFF0F5] px-4 py-1.5 text-sm font-semibold text-[#E83C91]">
                                     <span className="relative flex h-2 w-2">
@@ -216,7 +216,7 @@ export default async function ServicesPage() {
 
                     {/* Nail Services Tabs Section (includes Manicure & Pedicure) */}
                     {nailSubcategories.length > 0 && (
-                        <div className="relative">
+                        <div className="relative" id="nails">
                             <div className="mb-8 text-center">
                                 <div className="mb-4 inline-flex items-center justify-center gap-2 rounded-full border border-[#E83C91]/20 bg-[#FFF0F5] px-4 py-1.5 text-sm font-semibold text-[#E83C91]">
                                     <span className="relative flex h-2 w-2">
@@ -243,7 +243,7 @@ export default async function ServicesPage() {
 
             {/* Laser Services Section - Full Width */}
             {laserSubcategory && (
-                <div className="relative z-20">
+                <div className="relative z-20" id="laser">
                     <LaserServiceSection
                         subcategory={laserSubcategory}
                         categoryImage={categoryImages['Sapphire Laser']}
@@ -251,12 +251,47 @@ export default async function ServicesPage() {
                 </div>
             )}
 
+            {/* Body Spa Section - Redesigned */}
+            {bodySpaSubcategory && (
+                <div className="container mx-auto px-4" id="spa">
+                    <BodySpaServiceSection
+                        subcategory={bodySpaSubcategory}
+                        categoryImage={categoryImages['Body & Body Spa']}
+                    />
+                </div>
+            )}
+
             {/* Threading Section - Redesigned */}
             {threadingSubcategory && (
-                <div className="container mx-auto px-4">
+                <div className="container mx-auto px-4" id="threading">
                     <ThreadingServiceSection
                         subcategory={threadingSubcategory}
                         categoryImage={categoryImages['Threading']}
+                    />
+                </div>
+            )}
+
+            {/* Facial & Bleach Tabs Section */}
+            {facialSubcategories.length > 0 && (
+                <div className="relative mt-16" id="skin">
+                    <div className="mb-8 text-center">
+                        <div className="mb-4 inline-flex items-center justify-center gap-2 rounded-full border border-[#E83C91]/20 bg-[#FFF0F5] px-4 py-1.5 text-sm font-semibold text-[#E83C91]">
+                            <span className="relative flex h-2 w-2">
+                                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#E83C91] opacity-75"></span>
+                                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#E83C91]"></span>
+                            </span>
+                            Radiant Glow
+                        </div>
+                        <h2 className="mb-4 text-5xl font-bold text-[#43334C] md:text-6xl">
+                            Facials & <span className="text-[#E83C91]">Skin Care</span>
+                        </h2>
+                        <p className="mx-auto max-w-2xl text-lg text-neutral-600">
+                            Revitalize your skin with our premium facials, cleanups, and bleach treatments for a healthy, glowing complexion.
+                        </p>
+                    </div>
+                    <FacialBleachTabs
+                        subcategories={facialSubcategories}
+                        categoryImages={categoryImages}
                     />
                 </div>
             )}
@@ -273,8 +308,7 @@ export default async function ServicesPage() {
                             : subcategory.services
 
                         // Special glassmorphism design for specific sections
-                        if (subcategory.name === 'Cleanup' ||
-                            subcategory.name === 'Body & Body Spa' ||
+                        if (subcategory.name === 'Body & Body Spa' ||
                             subcategory.name === 'Manicure' ||
                             subcategory.name === 'Hair Cut' ||
                             subcategory.name === 'Waxing (Hydro / Gel)') {
@@ -328,50 +362,6 @@ export default async function ServicesPage() {
                                                 </div>
                                             ))}
                                         </div>
-                                    </div>
-                                </section>
-                            )
-                        }
-
-
-
-
-                        // Special Facials Design (No Image, 2 Column)
-                        if (subcategory.name.includes('Facials')) {
-                            return (
-                                <section key={subcategory.id} className="rounded-3xl bg-gradient-to-br from-[#FFF5F9] to-[#FFC1E3] p-8 shadow-xl">
-                                    <div className="mb-8">
-                                        <h2 className="text-4xl font-bold text-[#E83C91]">{subcategory.name}</h2>
-                                        {subcategory.note && (
-                                            <p className="mt-2 text-lg text-neutral-600">{subcategory.note}</p>
-                                        )}
-                                    </div>
-                                    <div className="grid gap-6 md:grid-cols-2">
-                                        {displayServices.map((service) => (
-                                            <div
-                                                key={service.id}
-                                                className="group/facial flex items-center justify-between rounded-xl border border-neutral-200 bg-white p-4 shadow-sm transition-all hover:border-[#E83C91] hover:shadow-md"
-                                            >
-                                                <div className="mr-4">
-                                                    <h3 className="text-lg font-bold text-neutral-900">
-                                                        {service.name}
-                                                    </h3>
-                                                    {service.priceLabel && (
-                                                        <span className="text-sm text-neutral-500">
-                                                            {service.priceLabel}
-                                                        </span>
-                                                    )}
-                                                </div>
-                                                <div className="flex-none">
-                                                    <ServicePricingControl
-                                                        service={serializeService(service)}
-                                                        variant="pink"
-                                                        theme="light"
-                                                        priceDetailClassName="text-xl font-bold text-[#E83C91]"
-                                                    />
-                                                </div>
-                                            </div>
-                                        ))}
                                     </div>
                                 </section>
                             )
@@ -607,12 +597,7 @@ export default async function ServicesPage() {
                         >
                             View Cart & Checkout
                         </Link>
-                        <Link
-                            href="tel:+919876543210"
-                            className="rounded-full border-2 border-white bg-white/10 px-10 py-5 text-lg font-bold text-white backdrop-blur-sm transition-all hover:bg-white hover:text-[#E83C91]"
-                        >
-                            📞 Call Us Now
-                        </Link>
+
                     </div>
                 </div>
             </section >

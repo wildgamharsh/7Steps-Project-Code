@@ -170,7 +170,9 @@
 }
 
 @layer utilities {
-  .container-custom {
+
+  .container-custom,
+  .container {
     max-width: 1300px;
     margin-left: auto;
     margin-right: auto;
@@ -180,14 +182,18 @@
   }
 
   @media (min-width: 640px) {
-    .container-custom {
+
+    .container-custom,
+    .container {
       padding-left: 1.5rem;
       padding-right: 1.5rem;
     }
   }
 
   @media (min-width: 1024px) {
-    .container-custom {
+
+    .container-custom,
+    .container {
       padding-left: 2rem;
       padding-right: 2rem;
     }

@@ -50,10 +50,10 @@ const makeupDescriptions: Record<string, string> = {
 }
 
 const makeupImages: Record<string, string> = {
-    "Party Makeup": "https://i.ytimg.com/vi/wH-zJjbQUxg/maxresdefault.jpg",
-    "Advance Party Makeup": "https://i-media.vyaparify.com/vcards/blogs/70973/a-complete-makeup-routine-guide-for-all-skin-types_6347d9af652ca-(1).jpg",
+    "Party Makeup": "/assets/image/makeup/roka 2.jpeg",
+    "Advance Party Makeup": "/assets/image/makeup/roka 3.jpeg",
     "Party Hairstyle Bun": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJAO9e4YeveaF8LNmxAIJepfdBjsKL1tfV_w&s",
-    "Advance Party Hairstyle": "https://myhomesalon.in/wp-content/uploads/2023/06/istockphoto-1147811403-612x612-1.jpg",
+    "Advance Party Hairstyle": "/assets/image/makeup/loose hair 2.jpeg",
     "Bridal Makeup HD": "https://www.khoobsurat.in/uploaded-files/product-images/thumbs/Airbrush-Makeup127-thumbs-500X500.jpg",
     "Bridal Makeup Airbrush": "/assets/image/makeup/bridal.png",
     "Saree Draping": "https://cdn.shopify.com/s/files/1/0277/8841/0914/files/VamaDesigns1117_1080x_34baf0d6-531b-49a4-97c0-7440479f86e9_480x480.jpg?v=1703425192",
