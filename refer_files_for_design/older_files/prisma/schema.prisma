@@ -1,0 +1,140 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql" // Assuming Postgres based on vercel/neon usage common patterns, but will verify connection string format if possible or default to this.
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String?  @unique
+  phone     String?  @unique
+  name      String?
+  role      String   @default("user") // "user" or "admin"
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  bookings Booking[]
+}
+
+model ServiceCategory {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  image       String?
+  description String?
+  active      Boolean  @default(true)
+  displayOrder Int     @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  subcategories ServiceSubcategory[]
+}
+
+model ServiceSubcategory {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  image       String?
+  description String?
+  active      Boolean  @default(true)
+  displayOrder Int     @default(0)
+  categoryId  String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  category ServiceCategory @relation(fields: [categoryId], references: [id])
+  services Service[]
+}
+
+model Service {
+  id            String   @id @default(cuid())
+  name          String
+  slug          String?   @unique 
+  description   String?
+  price         Float
+  priceLabel    String?   // e.g. "Hydro", "Lipo Gel"
+  priceRange    String?   // e.g. "1200/1500" or "1000 onwards"
+  duration      Int      // in minutes
+  image         String?
+  active        Boolean  @default(true)
+  displayOrder  Int      @default(99)
+  isPopular     Boolean  @default(false)
+  
+  subcategoryId String
+  subcategory   ServiceSubcategory @relation(fields: [subcategoryId], references: [id])
+  
+  category      String? // Optional direct link or we just use subcategory
+  
+  appointments  Appointment[]
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Booking {
+  id            String   @id @default(cuid())
+  userId        String
+  totalAmount   Float
+  discount      Float    @default(0)
+  finalAmount   Float
+  paidAmount    Float    @default(0)
+  paymentMethod String   // "FULL", "HALF", "ONSITE"
+  status        String   // "PENDING", "CONFIRMED", "COMPLETED", "CANCELLED"
+  date          DateTime
+  time          String
+  
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  user          User     @relation(fields: [userId], references: [id])
+  appointments  Appointment[]
+}
+
+model Appointment {
+  id        String   @id @default(cuid())
+  bookingId String
+  serviceId String
+  date      DateTime
+  time      String
+  price     Float
+  status    String   // "SCHEDULED", "COMPLETED", "CANCELLED"
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  booking   Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  service   Service  @relation(fields: [serviceId], references: [id])
+}
+
+model BridalPackage {
+  id           String   @id @default(cuid())
+  packageNo    String?
+  name         String?   // schema often has name, but seed uses packageNo and inclusions mostly? seed uses packageNo.
+  description  String?
+  inclusions   String[]
+  price        Float
+  image        String?
+  active       Boolean  @default(true)
+  displayOrder Int      @default(0)
+  
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Course {
+  id           String   @id @default(cuid())
+  name         String
+  description  String?
+  price        Float? // seed uses price, sometimes null? seed uses price: course.price
+  duration     String?
+  image        String?
+  highlights   String[]
+  active       Boolean  @default(true)
+  displayOrder Int      @default(0)
+  
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}

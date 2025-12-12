@@ -1,0 +1,707 @@
+{
+    "business_info": {
+        "name": "7Steps Salon Spa & Wellness",
+        "document": "Service Price Catalogue"
+    },
+    "categories": [
+        {
+            "name": "Threading",
+            "items": [
+                {
+                    "service": "Threading",
+                    "price": "50"
+                },
+                {
+                    "service": "Forehead",
+                    "price": "20"
+                },
+                {
+                    "service": "Upper Lips",
+                    "price": "20"
+                },
+                {
+                    "service": "Chin",
+                    "price": "20"
+                },
+                {
+                    "service": "Chin (Extended)",
+                    "price": "50"
+                },
+                {
+                    "service": "Full Face",
+                    "price": "150"
+                }
+            ]
+        },
+        {
+            "name": "Bleach",
+            "items": [
+                {
+                    "service": "Fruit Bleach",
+                    "price": "250"
+                },
+                {
+                    "service": "Oxy / Glow",
+                    "price": "300"
+                },
+                {
+                    "service": "De Tan Bleach",
+                    "price": "350"
+                },
+                {
+                    "service": "Gold Bleach",
+                    "price": "300"
+                },
+                {
+                    "service": "Diamond Bleach",
+                    "price": "350"
+                },
+                {
+                    "service": "Lacto Bleach",
+                    "price": "400"
+                }
+            ]
+        },
+        {
+            "name": "Cleanup",
+            "items": [
+                {
+                    "service": "Basic Cleanup",
+                    "price": "400"
+                },
+                {
+                    "service": "AHA/BHA",
+                    "price": "500"
+                },
+                {
+                    "service": "Cleanup (Modeling Pack)",
+                    "price": "700"
+                },
+                {
+                    "service": "De Tan Cleanup",
+                    "price": "600"
+                },
+                {
+                    "service": "Gold Cleanup",
+                    "price": "500"
+                },
+                {
+                    "service": "Diamond Cleanup",
+                    "price": "600"
+                },
+                {
+                    "service": "Charcoal Cleanup",
+                    "price": "600"
+                },
+                {
+                    "service": "Organic Peel Therapy",
+                    "price": "1000"
+                }
+            ]
+        },
+        {
+            "name": "Facials",
+            "items": [
+                {
+                    "service": "Fruit Peel Facial",
+                    "price": "1000"
+                },
+                {
+                    "service": "Fresh Fruit Facial",
+                    "price": "1000"
+                },
+                {
+                    "service": "Gold Facial",
+                    "price": "1200"
+                },
+                {
+                    "service": "Diamond Facial",
+                    "price": "1500"
+                },
+                {
+                    "service": "Whitening Facial",
+                    "price": "1200/1500/2000"
+                },
+                {
+                    "service": "D-Tan Facial",
+                    "price": "1200/1500/2000"
+                },
+                {
+                    "service": "Pigmentation Facial",
+                    "price": "1200/1500/2000"
+                },
+                {
+                    "service": "Anti Acne Facial",
+                    "price": "1200/1500/2000"
+                },
+                {
+                    "service": "Anti Ageing Facial",
+                    "price": "1200/1500/2000"
+                },
+                {
+                    "service": "O3+ Organic Facial",
+                    "price": "3000"
+                },
+                {
+                    "service": "Kanpeki Organic",
+                    "price": "3000/4000"
+                },
+                {
+                    "service": "Photo Facial",
+                    "price": "3000/4000"
+                },
+                {
+                    "service": "Hydra Facial",
+                    "price": "3000/4000"
+                },
+                {
+                    "service": "Paragon",
+                    "price": "3000/4000"
+                },
+                {
+                    "service": "Korean Facial",
+                    "price": "4000"
+                },
+                {
+                    "service": "Organic Luxury Hydrofacial",
+                    "price": "5000"
+                }
+            ]
+        },
+        {
+            "name": "Waxing (Hydro / Gel)",
+            "items": [
+                {
+                    "service": "Full Face",
+                    "price_hydro": null,
+                    "price_lipo_gel": "200"
+                },
+                {
+                    "service": "Full Arms",
+                    "price_hydro": "250",
+                    "price_lipo_gel": "400"
+                },
+                {
+                    "service": "Under Arms",
+                    "price_hydro": "100",
+                    "price_lipo_gel": "150"
+                },
+                {
+                    "service": "Half Legs",
+                    "price_hydro": "250",
+                    "price_lipo_gel": "450"
+                },
+                {
+                    "service": "Full Legs",
+                    "price_hydro": "500",
+                    "price_lipo_gel": "850"
+                },
+                {
+                    "service": "Back",
+                    "price_hydro": "350",
+                    "price_lipo_gel": "500"
+                },
+                {
+                    "service": "Tummy",
+                    "price_hydro": "300",
+                    "price_lipo_gel": "450"
+                },
+                {
+                    "service": "Breast",
+                    "price_hydro": null,
+                    "price_lipo_gel": "300"
+                },
+                {
+                    "service": "Bikini",
+                    "price_hydro": null,
+                    "price_lipo_gel": "1200"
+                },
+                {
+                    "service": "Full Body",
+                    "price_hydro": "1500",
+                    "price_lipo_gel": "2500"
+                }
+            ]
+        },
+        {
+            "name": "Manicure",
+            "items": [
+                {
+                    "service": "Basic Manicure",
+                    "price": "500"
+                },
+                {
+                    "service": "French",
+                    "price": "700"
+                },
+                {
+                    "service": "Spa",
+                    "price": "800"
+                },
+                {
+                    "service": "Waxed",
+                    "price": "1000"
+                },
+                {
+                    "service": "Luxury Manicure",
+                    "price": "1200"
+                }
+            ]
+        },
+        {
+            "name": "Pedicure",
+            "items": [
+                {
+                    "service": "Basic Pedicure",
+                    "price": "600"
+                },
+                {
+                    "service": "French",
+                    "price": "800"
+                },
+                {
+                    "service": "Spa",
+                    "price": "900"
+                },
+                {
+                    "service": "Waxed",
+                    "price": "1200"
+                },
+                {
+                    "service": "Luxury Pedicure",
+                    "price": "1500"
+                }
+            ]
+        },
+        {
+            "name": "Hair Services",
+            "items": [
+                {
+                    "service": "Shampoo + Conditioner",
+                    "price": "100/150"
+                },
+                {
+                    "service": "Head Massage",
+                    "price": "500"
+                },
+                {
+                    "service": "Blow Dry Setting",
+                    "price": "300 onwards"
+                },
+                {
+                    "service": "Curling",
+                    "price": "400 onwards"
+                },
+                {
+                    "service": "Straightening",
+                    "price": "200 onwards"
+                },
+                {
+                    "service": "Crimping",
+                    "price": "300 onwards"
+                }
+            ]
+        },
+        {
+            "name": "Hair Cut",
+            "note": "+ ₹100 extra for Hair Setting",
+            "items": [
+                {
+                    "service": "Simple Hair Cut",
+                    "price": "100"
+                },
+                {
+                    "service": "U-Shape Cut",
+                    "price": "150"
+                },
+                {
+                    "service": "V-Shape Cut",
+                    "price": "200"
+                },
+                {
+                    "service": "Step Cut",
+                    "price": "200"
+                },
+                {
+                    "service": "Feather Cut",
+                    "price": "250"
+                },
+                {
+                    "service": "Layer Cut",
+                    "price": "250"
+                }
+            ]
+        },
+        {
+            "name": "Hair Spa",
+            "items": [
+                {
+                    "service": "Basic Hair Spa",
+                    "price": "800"
+                },
+                {
+                    "service": "Loreal / Schwarzkopf",
+                    "price": "1000"
+                },
+                {
+                    "service": "Treatment Hair Spa",
+                    "price": "1200"
+                },
+                {
+                    "service": "Keratin Hair Spa",
+                    "price": "1500"
+                }
+            ]
+        },
+        {
+            "name": "Hair Chemical Services",
+            "items": [
+                {
+                    "service": "Rebonding",
+                    "price": "2500 onwards"
+                },
+                {
+                    "service": "Smoothening",
+                    "price": "2500 onwards"
+                },
+                {
+                    "service": "Keratin",
+                    "price": "2000 onwards"
+                },
+                {
+                    "service": "Botox",
+                    "price": "3000 onwards"
+                },
+                {
+                    "service": "Silk Straight Therapy",
+                    "price": "5000 onwards"
+                },
+                {
+                    "service": "Nenoplastia",
+                    "price": "4000 onwards"
+                },
+                {
+                    "service": "Kerasmooth",
+                    "price": "4500 onwards"
+                }
+            ]
+        },
+        {
+            "name": "Body & Body Spa",
+            "items": [
+                {
+                    "service": "Full Back Massage",
+                    "price": "500"
+                },
+                {
+                    "service": "Half Back Massage",
+                    "price": "300"
+                },
+                {
+                    "service": "Leg Massage",
+                    "price": "500"
+                },
+                {
+                    "service": "Arms Massage",
+                    "price": "300"
+                },
+                {
+                    "service": "Head Massage",
+                    "price": "500"
+                },
+                {
+                    "service": "Neck Massage",
+                    "price": "350"
+                },
+                {
+                    "service": "Foot Massage",
+                    "price": "300"
+                },
+                {
+                    "service": "Full Body Massage",
+                    "price": "1500"
+                },
+                {
+                    "service": "Full Body Cleansing",
+                    "price": "1500"
+                },
+                {
+                    "service": "Full Body Exfoliation",
+                    "price": "1500"
+                },
+                {
+                    "service": "Full Body Wrap",
+                    "price": "1500"
+                },
+                {
+                    "service": "Full Body Spa",
+                    "price": "4000"
+                }
+            ]
+        },
+        {
+            "name": "Nail Services",
+            "items": [
+                {
+                    "service": "Nail Art",
+                    "price": "300/500"
+                },
+                {
+                    "service": "Nail Paint Application",
+                    "price": "200"
+                },
+                {
+                    "service": "Nail Basic Gel / Acrylic",
+                    "price": "2000"
+                },
+                {
+                    "service": "Natural / Clear Gel Extension",
+                    "price": "2000"
+                },
+                {
+                    "service": "Natural / Acrylic Extension",
+                    "price": "3500"
+                },
+                {
+                    "service": "French Nail Extension",
+                    "price": "2500"
+                },
+                {
+                    "service": "Glitter Full Nail",
+                    "price": "3500"
+                },
+                {
+                    "service": "Bridal Nail Art",
+                    "price": "3500"
+                },
+                {
+                    "service": "Poly Gel Nail",
+                    "price": "3000"
+                },
+                {
+                    "service": "Nail Refilling",
+                    "price": "1500"
+                },
+                {
+                    "service": "Nail Remover",
+                    "price": "700"
+                }
+            ]
+        },
+        {
+            "name": "Makeup Services",
+            "items": [
+                {
+                    "service": "Party Makeup",
+                    "price": "1500"
+                },
+                {
+                    "service": "Advance Party Makeup",
+                    "price": "2000"
+                },
+                {
+                    "service": "Party Hairstyle Bun",
+                    "price": "500/600"
+                },
+                {
+                    "service": "Advance Party Hairstyle",
+                    "price": "800"
+                },
+                {
+                    "service": "Bridal Makeup HD",
+                    "price": "6999"
+                },
+                {
+                    "service": "Bridal Makeup Airbrush",
+                    "price": "9999"
+                },
+                {
+                    "service": "Engagement Makeup",
+                    "price": "3500"
+                },
+                {
+                    "service": "Loose Hair Styling",
+                    "price": "400"
+                },
+                {
+                    "service": "Roka Ceremony",
+                    "price": "3100"
+                },
+                {
+                    "service": "Reception",
+                    "price": "4999"
+                },
+                {
+                    "service": "Saree Draping",
+                    "price": "500"
+                },
+                {
+                    "service": "Dupatta Setting",
+                    "price": "200"
+                }
+            ]
+        },
+        {
+            "name": "Sapphire Laser",
+            "items": [
+                {
+                    "area": "Upper Lips",
+                    "price": "500"
+                },
+                {
+                    "area": "Under Arms",
+                    "price": "2500"
+                },
+                {
+                    "area": "Side Locks",
+                    "price": "1000"
+                },
+                {
+                    "area": "Chin Round",
+                    "price": "1000"
+                },
+                {
+                    "area": "Chin Extended",
+                    "price": "2000"
+                },
+                {
+                    "area": "Full Face (Lower)",
+                    "price": "3500"
+                },
+                {
+                    "area": "Full Face",
+                    "price": "4500"
+                },
+                {
+                    "area": "Bikini",
+                    "price": "2500"
+                },
+                {
+                    "area": "Full Arms",
+                    "price": "6000"
+                },
+                {
+                    "area": "Lower Legs",
+                    "price": "6000"
+                },
+                {
+                    "area": "Upper Legs",
+                    "price": "7000"
+                },
+                {
+                    "area": "Full Legs",
+                    "price": "10000"
+                },
+                {
+                    "area": "Full Body",
+                    "price": "20000"
+                }
+            ]
+        },
+        {
+            "name": "Courses",
+            "items": [
+                {
+                    "course_name": "Introduction in Cosmetology",
+                    "duration": null,
+                    "price": "11999"
+                },
+                {
+                    "course_name": "Foundation Course in Skin / Hair / Makeup",
+                    "duration": "40 Days",
+                    "price": "9999 each"
+                },
+                {
+                    "course_name": "Foundation Course in Nails",
+                    "duration": "40 Days",
+                    "price": "5000"
+                },
+                {
+                    "course_name": "60-Day Foundation in Cosmetology",
+                    "duration": "60 Days",
+                    "price": "20000/40000"
+                },
+                {
+                    "course_name": "Diploma in Skin Care",
+                    "duration": "3 Months",
+                    "price": "35000"
+                },
+                {
+                    "course_name": "Diploma in Hair",
+                    "duration": "3 Months",
+                    "price": "40000"
+                },
+                {
+                    "course_name": "Diploma in Makeup",
+                    "duration": "3 Months",
+                    "price": "40000"
+                },
+                {
+                    "course_name": "Basic Nail Art & Extension",
+                    "duration": null,
+                    "price": "20000"
+                },
+                {
+                    "course_name": "Advance Diploma in Nail Extension",
+                    "duration": null,
+                    "price": "40000"
+                },
+                {
+                    "course_name": "Diploma in Cosmetology",
+                    "duration": "8 Months",
+                    "price": "125000/65000"
+                },
+                {
+                    "course_name": "PG Diploma in Cosmetology",
+                    "duration": "12-15 Months",
+                    "price": "200000/120000"
+                },
+                {
+                    "course_name": "Masters in Skin & Hair",
+                    "duration": "20-24 Months",
+                    "price": "250000/150000"
+                }
+            ]
+        },
+        {
+            "name": "Bridal Packages",
+            "items": [
+                {
+                    "package_no": "1",
+                    "inclusions": "Facial + Bleach + Waxing Full Arms + Half Legs Waxing + Bridal Makeup",
+                    "price": "7,999"
+                },
+                {
+                    "package_no": "2",
+                    "inclusions": "Branded Facial + Bleach + Full Arms + Full Legs Waxing + Manicure + Pedicure + Bridal Makeup",
+                    "price": "9,999"
+                },
+                {
+                    "package_no": "3",
+                    "inclusions": "1 to 2 Facial + Bleach + Body Bleach + Full Arms + Full Legs Waxing + Manicure + Pedicure + Bridal Makeup",
+                    "price": "11,999"
+                },
+                {
+                    "package_no": "4",
+                    "inclusions": "1 to 2 Facial + Bleach + Body Bleach + Full Body Waxing + Body Massage + Manicure + Pedicure + Bridal Makeup",
+                    "price": "14,999"
+                },
+                {
+                    "package_no": "5",
+                    "inclusions": "1 to 2 Facial (Hydra) + Bleach + Body Bleach + Full Body Waxing + Manicure + Pedicure + Body Spa + Hair Treatment Spa + Bridal Makeup + One Party Makeup",
+                    "price": "17,999"
+                },
+                {
+                    "package_no": "6",
+                    "inclusions": "1 to 2 Facial (Hydra) + Clean Up + 2 Bleach + Body Bleach + Full Body Waxing + Manicure + Pedicure + Body Spa + Treatment Hair Spa + Bridal Makeup + One Party Makeup",
+                    "price": "19,999"
+                },
+                {
+                    "package_no": "7",
+                    "inclusions": "1 to 3 Facial (Hydra) + Clean Up + 2 Bleach + Body Bleach + Full Body Waxing + Manicure + Pedicure + Body Spa + Hair Keratin + Air Brush",
+                    "price": "24,999"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,125 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id // Clerk ID
+  email     String   @unique
+  name      String?
+  role      String   @default("CUSTOMER") // 'ADMIN', 'CUSTOMER'
+  phone     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  bookings  Booking[]
+}
+
+model ServiceCategory {
+  id            String               @id @default(cuid())
+  name          String               @unique
+  subcategories ServiceSubcategory[]
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+}
+
+model ServiceSubcategory {
+  id           String          @id @default(cuid())
+  name         String
+  categoryId   String?
+  category     ServiceCategory? @relation(fields: [categoryId], references: [id])
+  services     Service[]
+  active       Boolean         @default(true)
+  note         String?         // Added description/note field
+  displayOrder Int             @default(0)
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+}
+
+model Service {
+  id            String              @id @default(cuid())
+  name          String
+  description   String?
+  price         String
+  duration      String?
+  subcategoryId String?
+  subcategory   ServiceSubcategory? @relation(fields: [subcategoryId], references: [id])
+  isPopular     Boolean             @default(false)
+  active        Boolean             @default(true)
+  displayOrder  Int                 @default(0)
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+  appointments  Appointment[]
+}
+
+model Course {
+  id           String   @id @default(cuid())
+  name         String
+  description  String?  // Added field
+  duration     String?
+  price        String
+  active       Boolean  @default(true)
+  displayOrder Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model BridalPackage {
+  id           String   @id @default(cuid())
+  packageNo    String
+  inclusions   String
+  price        String
+  active       Boolean  @default(true)
+  displayOrder Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Booking {
+  id            String        @id @default(cuid())
+  userId        String?
+  user          User?         @relation(fields: [userId], references: [id])
+  guestName     String?
+  guestEmail    String?
+  guestPhone    String?
+  totalAmount   Float?
+  finalAmount   Float?
+  discount      Float?        @default(0)
+  paidAmount    Float?        @default(0)
+  paymentMethod String?
+  date          DateTime?
+  time          String?
+  status        String        @default("PENDING") // PENDING, CONFIRMED, CANCELLED, COMPLETED
+  appointments  Appointment[]
+  payments      Payment[]     // Relation to payments
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+}
+
+model Appointment {
+  id        String   @id @default(cuid())
+  bookingId String
+  booking   Booking  @relation(fields: [bookingId], references: [id])
+  serviceId String
+  service   Service  @relation(fields: [serviceId], references: [id])
+  date      DateTime
+  startTime String?
+  status    String   @default("scheduled")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Payment {
+  id            String   @id @default(cuid())
+  bookingId     String
+  booking       Booking  @relation(fields: [bookingId], references: [id])
+  amount        Float
+  status        String   @default("PENDING") // PENDING, PAID, FAILED, REFUNDED
+  transactionId String?
+  method        String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
