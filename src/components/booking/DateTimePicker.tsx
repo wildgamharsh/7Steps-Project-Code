@@ -8,10 +8,10 @@ import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
 import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
+    Popover,
+    PopoverContent,
+    PopoverTrigger,
+} from "@/components/ui/popover"
 import {
     Select,
     SelectContent,
@@ -28,6 +28,8 @@ interface DateTimePickerProps {
 }
 
 export function DateTimePicker({ date, time, onDateChange, onTimeChange }: DateTimePickerProps) {
+    const [isCalendarOpen, setIsCalendarOpen] = React.useState(false)
+
     // Generate time slots (10:00 AM to 08:00 PM)
     const timeSlots = React.useMemo(() => {
         const slots = []
@@ -41,18 +43,20 @@ export function DateTimePicker({ date, time, onDateChange, onTimeChange }: DateT
             const displayH = h > 12 ? h - 12 : h === 0 ? 12 : h
             const displayM = m.toString().padStart(2, '0')
 
-            // Format for display: 10:00 AM
             const label = `${displayH}:${displayM} ${period}`
-
-            // Format for value (24h): 10:00
             const valueH = h.toString().padStart(2, '0')
             const value = `${valueH}:${displayM}`
 
             slots.push({ label, value })
-            current += 30 // 30 min interval
+            current += 30
         }
         return slots
     }, [])
+
+    const handleDateSelect = (selectedDate: Date | undefined) => {
+        onDateChange(selectedDate)
+        setIsCalendarOpen(false)
+    }
 
     return (
         <div className="grid gap-6 md:grid-cols-2">
@@ -60,36 +64,37 @@ export function DateTimePicker({ date, time, onDateChange, onTimeChange }: DateT
                 <label className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-[#43334C]">
                     Select Date
                 </label>
-                <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
+                <Popover open={isCalendarOpen} onOpenChange={setIsCalendarOpen}>
+                    <PopoverTrigger asChild>
                         <Button
                             variant={"outline"}
                             className={cn(
-                                "w-full justify-start text-left font-normal h-12 rounded-xl border-neutral-200 hover:border-[#E83C91]/50 hover:bg-pink-50/30 transition-all",
-                                !date && "text-muted-foreground"
+                                "w-full justify-start text-left font-normal h-12 rounded-xl border-neutral-200 transition-all",
+                                "hover:border-[#E83C91] hover:bg-pink-50/50 hover:text-[#E83C91]",
+                                "focus:ring-2 focus:ring-[#E83C91]/20 outline-none",
+                                date ? "text-[#43334C] font-semibold border-[#E83C91]/50 bg-pink-50/30" : "text-muted-foreground"
                             )}
                         >
-                            <CalendarIcon className="mr-2 h-4 w-4 text-[#E83C91]" />
+                            <CalendarIcon className={cn("mr-2 h-4 w-4", date ? "text-[#E83C91]" : "text-neutral-400")} />
                             {date ? format(date, "PPP") : <span>Pick a preferred date</span>}
                         </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent className="w-auto p-0 rounded-2xl border-[#E83C91]/20 shadow-xl z-[200]" align="start">
-                        <Calendar
-                            mode="single"
-                            selected={date}
-                            onSelect={onDateChange}
-                            initialFocus
-                            disabled={(date) => date < new Date(new Date().setHours(0, 0, 0, 0))}
-                            className="bg-white p-3 rounded-2xl"
-                            classNames={{
-                                day: "h-9 w-9 p-0 font-normal aria-selected:opacity-100 rounded-full hover:bg-pink-50 hover:text-[#E83C91]",
-                                day_selected: "bg-[#E83C91] text-white hover:bg-[#E83C91] hover:text-white focus:bg-[#E83C91] focus:text-white rounded-full shadow-md",
-                                day_today: "bg-pink-100 text-[#43334C] font-semibold rounded-full",
-                                head_cell: "text-[#43334C] rounded-md w-9 font-normal text-[0.8rem]",
-                            }}
-                        />
-                    </DropdownMenuContent>
-                </DropdownMenu>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0 rounded-2xl border-[#E83C91]/20 shadow-2xl z-[200]" align="start">
+                        <div className="bg-white p-4 rounded-2xl">
+                            <Calendar
+                                mode="single"
+                                selected={date}
+                                onSelect={handleDateSelect}
+                                initialFocus
+                                disabled={(date) => date < new Date(new Date().setHours(0, 0, 0, 0))}
+                                classNames={{
+                                    day_selected: "bg-[#E83C91] text-white hover:bg-[#D62C7D] hover:text-white focus:bg-[#E83C91] focus:text-white rounded-full",
+                                    day_today: "bg-pink-100 text-[#E83C91] font-bold rounded-full",
+                                }}
+                            />
+                        </div>
+                    </PopoverContent>
+                </Popover>
             </div>
 
             <div className="space-y-3">
@@ -97,9 +102,14 @@ export function DateTimePicker({ date, time, onDateChange, onTimeChange }: DateT
                     Select Time
                 </label>
                 <Select value={time} onValueChange={onTimeChange}>
-                    <SelectTrigger className="w-full h-12 rounded-xl border-neutral-200 hover:border-[#E83C91]/50 hover:bg-pink-50/30 transition-all">
+                    <SelectTrigger className={cn(
+                        "w-full h-12 rounded-xl border-neutral-200 transition-all",
+                        "hover:border-[#E83C91] hover:bg-pink-50/50 hover:text-[#E83C91]",
+                        "focus:ring-2 focus:ring-[#E83C91]/20 outline-none",
+                        time ? "text-[#43334C] font-semibold border-[#E83C91]/50 bg-pink-50/30" : "text-muted-foreground"
+                    )}>
                         <div className="flex items-center">
-                            <Clock className="mr-2 h-4 w-4 text-[#E83C91]" />
+                            <Clock className={cn("mr-2 h-4 w-4", time ? "text-[#E83C91]" : "text-neutral-400")} />
                             <SelectValue placeholder="Pick a time slot" />
                         </div>
                     </SelectTrigger>
@@ -112,7 +122,7 @@ export function DateTimePicker({ date, time, onDateChange, onTimeChange }: DateT
                             <SelectItem
                                 key={slot.value}
                                 value={slot.value}
-                                className="focus:bg-pink-50 focus:text-[#E83C91] cursor-pointer py-3 pl-4 rounded-lg my-1 mx-1"
+                                className="focus:bg-pink-50 focus:text-[#E83C91] cursor-pointer py-3 pl-4 rounded-lg my-1 mx-1 data-[state=checked]:bg-pink-100 data-[state=checked]:text-[#E83C91] data-[state=checked]:font-semibold"
                             >
                                 {slot.label}
                             </SelectItem>

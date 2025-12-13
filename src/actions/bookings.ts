@@ -6,6 +6,7 @@ import { revalidatePath } from "next/cache"
 type BookingItem = {
     id: string
     price: number
+    variantId?: string
 }
 
 type CreateBookingParams = {
@@ -19,6 +20,8 @@ type CreateBookingParams = {
     date: string
     time: string
     phone: string
+    name: string
+    email: string
 }
 
 export async function createBooking(data: CreateBookingParams) {
@@ -28,13 +31,23 @@ export async function createBooking(data: CreateBookingParams) {
 
         // Use a transaction to ensure all records are created or none
         await db.$transaction(async (tx) => {
-            // 0. Update User Phone if provided
-            if (data.phone) {
-                await tx.user.update({
-                    where: { id: data.userId },
-                    data: { phone: data.phone }
-                })
-            }
+            // 0. Ensure User exists (Upsert)
+            // This handles cases where Clerk user exists but DB user doesn't
+            await tx.user.upsert({
+                where: { id: data.userId },
+                update: {
+                    phone: data.phone,
+                    // We can also update name/email if we want to keep them in sync
+                    name: data.name,
+                    // Don't update email usually as it's a unique key, but here we can trust Clerk's email
+                },
+                create: {
+                    id: data.userId,
+                    email: data.email,
+                    name: data.name,
+                    phone: data.phone,
+                }
+            })
 
             // 1. Create the Booking
             const booking = await tx.booking.create({
@@ -56,6 +69,7 @@ export async function createBooking(data: CreateBookingParams) {
                         status: 'CONFIRMED', // Auto-confirm for demo
                         userId: data.userId,
                         serviceId: item.id,
+                        variantId: item.variantId, // Added variant support
                         bookingId: booking.id
                     }
                 })
@@ -79,7 +93,7 @@ export async function createBooking(data: CreateBookingParams) {
         return { success: true }
     } catch (error) {
         console.error('Booking creation failed:', error)
-        return { success: false, error: 'Failed to create booking' }
+        return { success: false, error: `Failed to create booking: ${error instanceof Error ? error.message : String(error)}` }
     }
 }
 

@@ -135,7 +135,11 @@ export default function CheckoutPage() {
             const formattedDate = format(date, 'yyyy-MM-dd')
 
             const result = await createBooking({
-                items,
+                items: items.map(item => ({
+                    id: item.serviceId || item.id.split('-')[0], // Use explicit serviceId or fallback to parsing composite ID
+                    price: item.price,
+                    variantId: item.variantId
+                })),
                 totalAmount: cartTotal,
                 discount,
                 finalAmount: subtotalAfterDiscount,

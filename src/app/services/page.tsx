@@ -24,6 +24,10 @@ function serializeService(service: any) {
         price: Number(plain.price),
         createdAt: plain.createdAt, // Already string from JSON
         updatedAt: plain.updatedAt, // Already string from JSON
+        variants: plain.variants?.map((v: any) => ({
+            ...v,
+            price: Number(v.price)
+        })) || []
     }
 }
 

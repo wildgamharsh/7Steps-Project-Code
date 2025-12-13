@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { LayoutDashboard, Calendar, FileText, Settings, LogOut, Users, IndianRupee } from 'lucide-react'
+import { LayoutDashboard, Calendar, FileText, Settings, LogOut, Users, IndianRupee, Globe } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { SignOutButton } from '@clerk/nextjs'
 import { Button } from "@/components/ui/button"
@@ -59,6 +59,13 @@ export function AdminSidebar() {
             <div className="p-4 mt-auto">
 
 
+                <Link href="/">
+                    <Button variant="ghost" className="w-full justify-start gap-3 h-10 text-[#566a7f] hover:bg-pink-50 hover:text-[#E83C91] mb-1">
+                        <Globe size={18} />
+                        Back to Website
+                    </Button>
+                </Link>
+                <Separator className="my-2 bg-neutral-100" />
                 <SignOutButton>
                     <Button variant="ghost" className="w-full justify-start gap-3 h-10 text-[#566a7f] hover:bg-red-50 hover:text-red-500">
                         <LogOut size={18} />

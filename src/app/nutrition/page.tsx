@@ -49,7 +49,7 @@ export default function NutritionPage() {
             </section>
 
             {/* 2. Core Programmes (Services) */}
-            <section className="py-24 bg-[#F8F4EC]">
+            <section className="py-24 bg-[#F1F8E9]">
                 <div className="container-custom">
                     <div className="text-center max-w-3xl mx-auto mb-16">
                         <span className="text-[#689F38] font-bold tracking-widest uppercase text-sm mb-2 block">Your Goal, Your Plan</span>
@@ -283,52 +283,7 @@ export default function NutritionPage() {
                 </div>
             </section>
 
-            {/* 6. Ecosystem Cross-Sell */}
-            <section className="py-24 bg-white">
-                <div className="container-custom">
-                    <div className="bg-[#43334C] rounded-[40px] p-12 md:p-20 text-white relative overflow-hidden">
-                        {/* Background Decoration */}
-                        <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-[#E83C91] rounded-full blur-[150px] opacity-20" />
 
-                        <div className="relative z-10 grid md:grid-cols-2 gap-12 items-center">
-                            <div>
-                                <h2 className="text-4xl font-bold mb-6">The 7Steps to Total Wellness</h2>
-                                <p className="text-lg text-white/80 mb-8 leading-relaxed">
-                                    Nutrition is just one step. Combine your weight loss journey with our Body Contouring Massages at the Spa or our Skin Tightening Laser Treatments for the ultimate makeover.
-                                </p>
-                                <div className="flex flex-wrap gap-4">
-                                    <Link href="/services">
-                                        <Button className="rounded-full px-8 py-6 bg-white text-[#43334C] hover:bg-gray-100 font-bold">
-                                            View Spa Packages
-                                        </Button>
-                                    </Link>
-                                    <Link href="/laser">
-                                        <Button variant="outline" className="rounded-full px-8 py-6 border-white text-white hover:bg-white/10">
-                                            Laser Skin Tightening
-                                        </Button>
-                                    </Link>
-                                </div>
-                            </div>
-                            <div className="hidden md:block">
-                                {/* Maybe a graphic showing simple circles connecting Nutrition -> Spa -> Laser */}
-                                <div className="flex gap-4 justify-center items-center opacity-80">
-                                    <div className="w-32 h-32 rounded-full border-2 border-white/30 flex items-center justify-center text-center p-4">
-                                        Nutrition
-                                    </div>
-                                    <ArrowRight className="text-white/50" />
-                                    <div className="w-32 h-32 rounded-full border-2 border-[#E83C91] bg-[#E83C91]/10 flex items-center justify-center text-center p-4 font-bold shadow-[0_0_20px_#E83C91]">
-                                        Total Wellness
-                                    </div>
-                                    <ArrowRight className="text-white/50" />
-                                    <div className="w-32 h-32 rounded-full border-2 border-white/30 flex items-center justify-center text-center p-4">
-                                        Lifestyle
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
 
         </div>
     )

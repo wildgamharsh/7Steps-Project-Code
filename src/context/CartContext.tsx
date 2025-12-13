@@ -9,6 +9,8 @@ export type CartItem = {
     price: number
     duration: number
     imageUrl?: string
+    variantId?: string
+    serviceId?: string // Original Service ID for DB linking
 }
 
 interface CartContextType {

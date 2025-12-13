@@ -10,7 +10,8 @@ export async function getServicesByCategory(category: ServiceCategory) {
             include: {
                 services: {
                     where: { active: true },
-                    orderBy: { displayOrder: 'asc' }
+                    orderBy: { displayOrder: 'asc' },
+                    include: { variants: true }
                 }
             },
             orderBy: { displayOrder: 'asc' }
@@ -29,7 +30,8 @@ export async function getAllServices() {
             include: {
                 services: {
                     where: { active: true },
-                    orderBy: { displayOrder: 'asc' }
+                    orderBy: { displayOrder: 'asc' },
+                    include: { variants: true }
                 }
             },
             orderBy: { displayOrder: 'asc' }

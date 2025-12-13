@@ -5,6 +5,14 @@ import { useCart } from '@/context/CartContext'
 import { Check } from "lucide-react"
 import { cn } from "@/lib/utils"
 
+// Variant type matching Prisma model
+interface ServiceVariant {
+    id: string
+    name: string
+    price: number
+    duration?: number
+}
+
 interface Service {
     id: string
     name: string
@@ -12,6 +20,7 @@ interface Service {
     priceLabel?: string | null
     priceRange?: string | null
     duration: number
+    variants?: ServiceVariant[]
 }
 
 interface ServicePricingControlProps {
@@ -31,23 +40,37 @@ export function ServicePricingControl({
 }: ServicePricingControlProps) {
     const { addItem } = useCart()
 
-    // Check if we have multiple prices
-    const hasMultiplePrices = service.priceRange?.includes('/')
+    // 1. Check for DB Variants (New)
+    const hasVariants = service.variants && service.variants.length > 0
 
-    // Parse prices if multiple
-    const prices = hasMultiplePrices
-        ? service.priceRange!.split('/').map(p => parseFloat(p.replace(/[^0-9.]/g, '')))
-        : [service.price]
+    // 2. Check for Legacy String-based Multiple Prices
+    const hasLegacyMultiple = !hasVariants && service.priceRange?.includes('/')
 
-    // Determine labels based on count or custom
-    const getLabels = (count: number) => {
-        if (customLabels) return customLabels
-        if (count === 3) return ['Basic', 'Premium', 'Luxury']
-        if (count === 2) return ['Basic', 'Premium']
-        return ['Standard']
+    // Determine prices and labels
+    let prices: number[] = [service.price]
+    let labels: string[] = ['Standard']
+    let variantIds: string[] = []
+
+    if (hasVariants) {
+        // Sort by price usually
+        const sortedVariants = [...service.variants!].sort((a, b) => a.price - b.price)
+        prices = sortedVariants.map(v => v.price)
+        labels = sortedVariants.map(v => v.name)
+        variantIds = sortedVariants.map(v => v.id)
+    } else if (hasLegacyMultiple) {
+        prices = service.priceRange!.split('/').map(p => parseFloat(p.replace(/[^0-9.]/g, '')))
+
+        // Legacy Labels Logic
+        if (customLabels) {
+            labels = customLabels
+        } else if (prices.length === 3) {
+            labels = ['Basic', 'Premium', 'Luxury']
+        } else if (prices.length === 2) {
+            labels = ['Basic', 'Premium']
+        }
     }
 
-    const labels = getLabels(prices.length)
+    const hasOptions = hasVariants || hasLegacyMultiple
 
     // State for selected option index
     const [selectedIndex, setSelectedIndex] = useState(0)
@@ -55,19 +78,22 @@ export function ServicePricingControl({
     const handleAddToCart = () => {
         const selectedPrice = prices[selectedIndex]
         const label = labels[selectedIndex]
+        const variantId = hasVariants ? variantIds[selectedIndex] : undefined
 
         let finalName = service.name
-        if (hasMultiplePrices && label !== 'Standard') {
+        if (hasOptions && label !== 'Standard') {
             finalName += ` (${label})`
         } else if (service.priceLabel) {
             finalName += ` (${service.priceLabel})`
         }
 
         addItem({
-            id: `${service.id}-${selectedIndex}`,
+            id: variantId ? `${service.id}-${variantId}` : `${service.id}-${selectedIndex}`,
+            serviceId: service.id, // Explicitly pass the base service ID
             name: finalName,
             price: selectedPrice,
-            duration: service.duration || 30,
+            duration: (hasVariants && service.variants![selectedIndex].duration) || service.duration || 30,
+            variantId
         })
     }
 
@@ -83,8 +109,7 @@ export function ServicePricingControl({
     )
 
     // Render Logic
-    // If not multiple, just render simple layout
-    if (!hasMultiplePrices) {
+    if (!hasOptions) {
         return (
             <div className="flex items-center gap-4 w-full justify-end">
                 <span className={priceDetailClassName}>
@@ -102,10 +127,10 @@ export function ServicePricingControl({
         )
     }
 
-    // Multi-price layout
+    // Multi-option layout (Variants or Legacy)
     return (
         <div className="w-full flex items-center justify-end gap-6">
-            {/* Checkbox Options */}
+            {/* Options */}
             <div className="flex flex-wrap gap-x-4 items-center">
                 {labels.map((label, idx) => {
                     const isSelected = selectedIndex === idx
