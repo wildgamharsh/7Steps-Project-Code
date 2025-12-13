@@ -72,8 +72,8 @@ export default async function ServicesPage() {
     const { data: bridalPackagesRaw } = await getBridalPackages()
 
     // Global serialization to prevent any Decimal/Date object leaks
-    const subcategories = JSON.parse(JSON.stringify(subcategoriesRaw))
-    const bridalPackages = JSON.parse(JSON.stringify(bridalPackagesRaw))
+    const subcategories = subcategoriesRaw ? JSON.parse(JSON.stringify(subcategoriesRaw)) : []
+    const bridalPackages = bridalPackagesRaw ? JSON.parse(JSON.stringify(bridalPackagesRaw)) : []
 
     // Category images mapping
     const categoryImages: Record<string, string> = {
@@ -92,6 +92,7 @@ export default async function ServicesPage() {
         'Nail Services': '/assets/image/services/nail-art-1.webp',
         'Makeup Services': '/assets/image/makeup/bridal.png',
         'Sapphire Laser': '/assets/image/services/laser-1.jpeg',
+        'Laser': '/assets/image/services/laser-1.jpeg',
     }
 
     const hairCategories = ['Hair Services', 'Hair Cut', 'Hair Spa', 'Hair Chemical Services']
@@ -121,7 +122,7 @@ export default async function ServicesPage() {
     const nailSubcategories = [nailServices, manicure, pedicure].filter((s): s is NonNullable<typeof s> => s !== null)
 
     // Laser Data
-    const laserRaw = subcategories?.find(s => s.name === 'Sapphire Laser')
+    const laserRaw = subcategories?.find(s => s.name === 'Sapphire Laser' || s.name === 'Laser')
     const laserSubcategory = laserRaw ? { ...laserRaw, services: laserRaw.services.map(serializeService) } : null
 
     // Threading Data
@@ -162,6 +163,7 @@ export default async function ServicesPage() {
         s.name !== 'Pedicure' &&
         s.name !== 'Nail Services' &&
         s.name !== 'Sapphire Laser' &&
+        s.name !== 'Laser' &&
         s.name !== 'Threading'
     ) || []
 
@@ -248,6 +250,8 @@ export default async function ServicesPage() {
                     )}
                 </div>
             </div>
+
+
 
             {/* Laser Services Section - Full Width */}
             {laserSubcategory && (
