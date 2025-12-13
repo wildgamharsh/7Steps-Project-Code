@@ -45,3 +45,13 @@ next-env.d.ts
 
 .vercel
 .env*.local
+
+# Reference files (local only)
+refer_files_for_design/
+
+# IDE & OS
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+

@@ -14,12 +14,16 @@ import Link from 'next/link'
 export const dynamic = 'force-dynamic'
 
 // Helper to serialize service data for client components
+// Helper to serialize service data for client components
 function serializeService(service: any) {
+    // Ensure we strip out any Prisma-specific object types/methods by round-tripping through JSON
+    // standard JSON.stringify handles Decimal by converting to string, and Date to ISO string
+    const plain = JSON.parse(JSON.stringify(service));
     return {
-        ...service,
-        price: Number(service.price),
-        createdAt: service.createdAt instanceof Date ? service.createdAt.toISOString() : service.createdAt,
-        updatedAt: service.updatedAt instanceof Date ? service.updatedAt.toISOString() : service.updatedAt,
+        ...plain,
+        price: Number(plain.price),
+        createdAt: plain.createdAt, // Already string from JSON
+        updatedAt: plain.updatedAt, // Already string from JSON
     }
 }
 
@@ -64,8 +68,12 @@ function mergeWaxingServices(services: any[]) {
 }
 
 export default async function ServicesPage() {
-    const { data: subcategories } = await getAllServices()
-    const { data: bridalPackages } = await getBridalPackages()
+    const { data: subcategoriesRaw } = await getAllServices()
+    const { data: bridalPackagesRaw } = await getBridalPackages()
+
+    // Global serialization to prevent any Decimal/Date object leaks
+    const subcategories = JSON.parse(JSON.stringify(subcategoriesRaw))
+    const bridalPackages = JSON.parse(JSON.stringify(bridalPackagesRaw))
 
     // Category images mapping
     const categoryImages: Record<string, string> = {

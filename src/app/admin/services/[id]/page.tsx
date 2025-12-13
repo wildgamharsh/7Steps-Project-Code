@@ -12,5 +12,8 @@ export default async function EditServicePage({ params }: { params: Promise<{ id
         notFound()
     }
 
-    return <ServiceForm service={service} />
+    // Serialize to handle Decimal types
+    const serializedService = JSON.parse(JSON.stringify(service))
+
+    return <ServiceForm service={serializedService} />
 }
