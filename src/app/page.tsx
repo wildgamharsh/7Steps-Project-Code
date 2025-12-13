@@ -176,8 +176,8 @@ export default function LandingPage() {
       <Testimonials />
 
       {/* 8. FAQ Section */}
-      <section className="py-24 bg-[#fcf1f7]" id="faq">
-        <div className="container mx-auto px-4 max-w-4xl">
+      <section className="py-24 bg-white" id="faq">
+        <div className="container-custom">
           <div className="text-center mb-16">
             <span className="inline-block px-6 py-2 bg-[#d62c7d] text-white rounded-full text-sm font-bold mb-4">
               Got Questions?
@@ -186,26 +186,28 @@ export default function LandingPage() {
             <p className="text-lg text-muted-foreground">Find answers to common questions about our services</p>
           </div>
 
-          <Accordion type="single" collapsible className="w-full space-y-4">
-            {[
-              { q: "How many sessions are required for permanent laser hair removal?", a: "Typically, 6-8 sessions are recommended for optimal results, spaced 4-6 weeks apart. The exact number varies based on hair type, color, and the treatment area. Our specialists will create a personalized plan during your consultation." },
-              { q: "Is laser hair removal safe for all skin types?", a: "Yes! We use FDA-approved laser technology that is safe and effective for all skin types and tones. Our certified technicians adjust settings based on your unique skin characteristics to ensure safe, comfortable treatments." },
-              { q: "How long does it take to see results from acne laser treatment?", a: "Most clients notice improvement after 2-3 sessions. Significant reduction in active acne and scarring typically occurs within 4-6 weeks. We recommend a series of treatments for best results, followed by maintenance sessions." },
-              { q: "Do you offer personalized diet plans for weight management?", a: "Absolutely! Our certified nutritionists create customized meal plans based on your goals, lifestyle, dietary preferences, and any medical conditions. Plans include detailed recipes, portion guidance, and regular follow-ups to track progress." },
-              { q: "What should I expect during my first salon visit?", a: "Your first visit includes a detailed consultation where we discuss your beauty goals, assess your hair/skin condition, and recommend suitable treatments. We'll explain the process, products used, and aftercare instructions before beginning any service." },
-              { q: "How do I book an appointment?", a: "You can book appointments by calling us directly, visiting our salon, or using the contact form on our website. We recommend booking in advance, especially for specialized treatments like laser therapy or bridal makeup." },
-              { q: "What is your cancellation policy?", a: "We request at least 24 hours notice for cancellations or rescheduling. This allows us to offer the time slot to other clients. Late cancellations may be subject to a fee. We understand emergencies happen and handle each situation individually." }
-            ].map((faq, index) => (
-              <AccordionItem key={index} value={`item-${index}`} className="border-2 border-[#fff5f9] rounded-xl overflow-hidden data-[state=open]:border-[#d62c7d] transition-colors">
-                <AccordionTrigger className="text-lg font-semibold text-[#43334c] px-6 py-4 hover:bg-[#d62c7d] hover:text-white data-[state=open]:bg-[#d62c7d] data-[state=open]:text-white hover:no-underline transition-all">
-                  {faq.q}
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground text-base leading-relaxed px-6 pb-6 pt-4 bg-white">
-                  {faq.a}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+          <div className="max-w-4xl mx-auto">
+            <Accordion type="single" collapsible className="w-full space-y-4">
+              {[
+                { q: "How many sessions are required for permanent laser hair removal?", a: "Typically, 6-8 sessions are recommended for optimal results, spaced 4-6 weeks apart. The exact number varies based on hair type, color, and the treatment area. Our specialists will create a personalized plan during your consultation." },
+                { q: "Is laser hair removal safe for all skin types?", a: "Yes! We use FDA-approved laser technology that is safe and effective for all skin types and tones. Our certified technicians adjust settings based on your unique skin characteristics to ensure safe, comfortable treatments." },
+                { q: "How long does it take to see results from acne laser treatment?", a: "Most clients notice improvement after 2-3 sessions. Significant reduction in active acne and scarring typically occurs within 4-6 weeks. We recommend a series of treatments for best results, followed by maintenance sessions." },
+                { q: "Do you offer personalized diet plans for weight management?", a: "Absolutely! Our certified nutritionists create customized meal plans based on your goals, lifestyle, dietary preferences, and any medical conditions. Plans include detailed recipes, portion guidance, and regular follow-ups to track progress." },
+                { q: "What should I expect during my first salon visit?", a: "Your first visit includes a detailed consultation where we discuss your beauty goals, assess your hair/skin condition, and recommend suitable treatments. We'll explain the process, products used, and aftercare instructions before beginning any service." },
+                { q: "How do I book an appointment?", a: "You can book appointments by calling us directly, visiting our salon, or using the contact form on our website. We recommend booking in advance, especially for specialized treatments like laser therapy or bridal makeup." },
+                { q: "What is your cancellation policy?", a: "We request at least 24 hours notice for cancellations or rescheduling. This allows us to offer the time slot to other clients. Late cancellations may be subject to a fee. We understand emergencies happen and handle each situation individually." }
+              ].map((faq, index) => (
+                <AccordionItem key={index} value={`item-${index}`} className="bg-[#fcf1f7] border-2 border-[#fff5f9] rounded-xl overflow-hidden data-[state=open]:border-[#d62c7d] transition-colors">
+                  <AccordionTrigger className="text-lg font-semibold text-[#43334c] px-6 py-4 hover:bg-[#d62c7d] hover:text-white data-[state=open]:bg-[#d62c7d] data-[state=open]:text-white hover:no-underline transition-all">
+                    {faq.q}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground text-base leading-relaxed px-6 pb-6 pt-4 bg-white">
+                    {faq.a}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
         </div>
       </section>
     </div>
