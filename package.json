@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "postinstall": "prisma generate",
-    "gitflow": "git init ; git add . ; git commit -m 'Updated code' ; git push -u origin main"
+    "git": "git init && git add . && git commit -m 'Updated code' && git push -u origin main"
   },
   "dependencies": {
     "@clerk/nextjs": "^6.35.5",
